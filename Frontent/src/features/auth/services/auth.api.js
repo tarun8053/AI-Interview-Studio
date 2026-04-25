@@ -7,11 +7,11 @@ const API = axios.create({
 });
 
 // Register
-export const register = async ({ name, email, password }) => {
+export const register = async ({ name, email, password, role }) => {
   try {
    
     const { data } = await API.post("/auth/register", {
-      name, email, password
+      name, email, password, role
     });
     
     return data;

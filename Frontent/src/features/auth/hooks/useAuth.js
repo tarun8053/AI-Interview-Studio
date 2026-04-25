@@ -17,10 +17,10 @@ export const useAuth = () => {
     }
   };
 
-  const handleRegister = async ({ name, email, password }) => {
+  const handleRegister = async ({ name, email, password, role }) => {
     setIsLoading(true);
     try {
-      const data = await register({ name, email, password });
+      const data = await register({ name, email, password, role });
       setUser(data.user);
       localStorage.setItem('user', JSON.stringify(data.user));
       return data;

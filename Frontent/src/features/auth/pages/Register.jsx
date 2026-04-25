@@ -8,6 +8,7 @@ export default function Register() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [role, setRole] = useState('user');
   const [error, setError] = useState('');
   const { loading, handleRegister } = useAuth();
 
@@ -16,7 +17,7 @@ export default function Register() {
     setError('');
 
     try {
-      await handleRegister({ name, email, password });
+      await handleRegister({ name, email, password, role });
       navigate('/');
     } catch (err) {
       setError(err.message);
@@ -59,6 +60,16 @@ export default function Register() {
             className="login__input"
             required
           />
+
+          <select
+            name="role"
+            value={role}
+            onChange={(event) => setRole(event.target.value)}
+            className="login__input"
+          >
+            <option value="user">Register as user</option>
+            <option value="admin">Register as admin</option>
+          </select>
 
           {error ? <p className="login__footer">{error}</p> : null}
 

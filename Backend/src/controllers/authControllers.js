@@ -3,8 +3,8 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/user');
 const BlacklistToken = require('../models/blacklist.model');
 
-const buildToken = (userId) =>
-  jwt.sign({ id: userId }, process.env.JWT_SECRET, { expiresIn: '1h' });
+const buildToken = (user) =>
+  jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '1h' });
 
 const cookieOptions = {
   httpOnly: true,
@@ -14,7 +14,7 @@ const cookieOptions = {
 
 exports.register = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password, role } = req.body;
 
     if (!name || !email || !password) {
       return res.status(400).json({ message: 'All fields are required' });
@@ -32,12 +32,13 @@ exports.register = async (req, res) => {
     const user = new User({
       name: name.trim(),
       email: normalizedEmail,
-      password: hashedPassword
+      password: hashedPassword,
+      role: role === 'admin' ? 'admin' : 'user'
     });
 
     await user.save();
 
-    const token = buildToken(user._id);
+    const token = buildToken(user);
     res.cookie('token', token, cookieOptions);
 
     return res.status(201).json({
@@ -45,7 +46,8 @@ exports.register = async (req, res) => {
       user: {
         id: user._id,
         name: user.name,
-        email: user.email
+        email: user.email,
+        role: user.role
       },
       token
     });
@@ -81,7 +83,7 @@ exports.login = async (req, res) => {
       return res.status(400).json({ message: 'Invalid credentials' });
     }
 
-    const token = buildToken(user._id);
+    const token = buildToken(user);
     res.cookie('token', token, cookieOptions);
 
     return res.status(200).json({
@@ -89,7 +91,8 @@ exports.login = async (req, res) => {
       user: {
         id: user._id,
         name: user.name,
-        email: user.email
+        email: user.email,
+        role: user.role
       },
       token
     });

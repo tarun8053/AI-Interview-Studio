@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../features/auth/hooks/useAuth.js';
 import './app-layout.scss';
@@ -5,6 +6,11 @@ import './app-layout.scss';
 export default function AppLayout() {
   const navigate = useNavigate();
   const { user, handleLogout, loading } = useAuth();
+  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark');
+
+  useEffect(() => {
+    localStorage.setItem('theme', theme);
+  }, [theme]);
 
   const onLogout = async () => {
     try {
@@ -16,7 +22,7 @@ export default function AppLayout() {
   };
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-theme={theme}>
       <header className="app-header">
         <div className="app-header__inner">
           <Link to="/" className="app-header__brand">
@@ -44,9 +50,29 @@ export default function AppLayout() {
             >
               Tech Interview
             </NavLink>
+            {user?.role === 'admin' ? (
+              <NavLink
+                to="/admin"
+                className={({ isActive }) =>
+                  `app-header__nav-link ${isActive ? 'is-active' : ''}`
+                }
+              >
+                Admin
+              </NavLink>
+            ) : null}
           </nav>
 
           <div className="app-header__actions">
+            <button
+              type="button"
+              className="app-header__theme-toggle"
+              onClick={() => setTheme((currentTheme) => (currentTheme === 'dark' ? 'light' : 'dark'))}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            >
+              <span className={theme === 'dark' ? 'is-active' : ''}>Dark</span>
+              <span className={theme === 'light' ? 'is-active' : ''}>Light</span>
+            </button>
+
             {user ? (
               <>
                 <span className="app-header__welcome">

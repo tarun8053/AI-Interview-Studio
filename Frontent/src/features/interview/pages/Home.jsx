@@ -4,16 +4,22 @@ import './home.scss';
 
 const features = [
   {
+    label: 'Question engine',
     title: 'Targeted mock questions',
-    description: 'Generate role-specific technical and behavioral questions aligned with your profile.'
+    description: 'Generate role-specific technical and behavioral questions aligned with your profile.',
+    value: '10'
   },
   {
+    label: 'Readiness map',
     title: 'Skill-gap visibility',
-    description: 'See exactly where you are strong and which skills need deeper revision before interview day.'
+    description: 'See exactly where you are strong and which skills need deeper revision before interview day.',
+    value: '3'
   },
   {
+    label: 'Prep operations',
     title: 'Focused prep roadmap',
-    description: 'Move through a structured five-day preparation plan instead of guessing what to study next.'
+    description: 'Move through a structured five-day preparation plan instead of guessing what to study next.',
+    value: '5d'
   }
 ];
 
@@ -23,12 +29,16 @@ const metrics = [
   { value: '1 Flow', label: 'Resume to report analysis' }
 ];
 
+const timeline = [
+  'Resume parsed',
+  'Role match scored',
+  'Questions generated',
+  'Prep plan ready'
+];
+
 export default function Home() {
   return (
     <section className="home">
-      <div className="home__orb home__orb--one" />
-      <div className="home__orb home__orb--two" />
-
       <div className="home__container">
         <div className="home__hero">
           <div className="home__copy">
@@ -60,30 +70,41 @@ export default function Home() {
 
           <div className="home__visual">
             <div className="home__visual-card">
-              <div className="home__visual-badge">Live interview intelligence</div>
-              <h2>Professional interview prep with a sharper workflow.</h2>
-              <p>
-                Upload your resume, map it to the role, and instantly review score, questions, gaps,
-                and daily action steps in one focused dashboard.
-              </p>
-
-              <div className="home__panel-grid">
-                <div className="home__panel">
-                  <span>Match Score</span>
-                  <strong>87%</strong>
+              <div className="home__visual-header">
+                <div>
+                  <span className="home__visual-badge">Live interview intelligence</span>
+                  <h2>Candidate readiness report</h2>
                 </div>
-                <div className="home__panel">
+                <strong>87%</strong>
+              </div>
+
+              <div className="home__score">
+                <span style={{ width: '87%' }} />
+              </div>
+
+              <div className="home__insight-grid">
+                <div className="home__insight home__insight--large">
+                  <span>Role fit</span>
+                  <strong>Senior Frontend</strong>
+                  <p>Strong React fundamentals with focused system-design practice recommended.</p>
+                </div>
+                <div className="home__insight">
                   <span>Questions</span>
                   <strong>10</strong>
                 </div>
-                <div className="home__panel">
-                  <span>Gap Alerts</span>
-                  <strong>3</strong>
-                </div>
-                <div className="home__panel">
+                <div className="home__insight">
                   <span>Prep Plan</span>
                   <strong>5 Days</strong>
                 </div>
+              </div>
+
+              <div className="home__timeline">
+                {timeline.map((item, index) => (
+                  <div className="home__timeline-item" key={item}>
+                    <span>{index + 1}</span>
+                    <strong>{item}</strong>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -98,6 +119,8 @@ export default function Home() {
           <div className="home__feature-grid">
             {features.map((feature) => (
               <article key={feature.title} className="home__feature-card">
+                <span>{feature.label}</span>
+                <strong>{feature.value}</strong>
                 <h4>{feature.title}</h4>
                 <p>{feature.description}</p>
               </article>

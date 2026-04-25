@@ -5,16 +5,23 @@ const app = express();
 
 app.use(express.json()) // request body m data allowed
 app.use(cookieParser()) // to parse the cookie from the request
+const allowedOrigins = [
+    'http://localhost:5173',
+    'http://localhost:5174',
+];
+
 app.use(cors({
-    origin: 'http://localhost:5173', // frontend URL
+    origin: allowedOrigins, // frontend URLs
     credentials: true, // allow cookies to be sent
 }))
 /* require all routes*/
 const authRouter = require('./routes/authRouter');
 const interviewRouter = require('./routes/interview.routes');
+const adminRouter = require('./routes/adminRouter');
 
 /* use all routes */
 app.use('/api/auth', authRouter);
 app.use('/api/interview', interviewRouter);
+app.use('/api/admin', adminRouter);
 
 module.exports = app;
